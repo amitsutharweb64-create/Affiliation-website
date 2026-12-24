@@ -1,0 +1,32 @@
+# Render blueprint for the backend. In Render choose New > Blueprint and pick this repository.
+services:
+  - type: web
+    name: taraju-api
+    runtime: node
+    rootDir: backend
+    region: singapore
+    # Scheduled price updates need a server that stays awake. The free plan sleeps after 15 quiet minutes.
+    plan: starter
+    numInstances: 1
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: NODE_VERSION, value: '22' }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CRON_SECRET, generateValue: true }
+      - { key: PROXY_SECRET, sync: false }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: SITE_NAME, value: Taraju }
+      - { key: CONTACT_EMAIL, sync: false }
+      - { key: MONGODB_URI, sync: false }
+      - { key: AMAZON_CREDENTIAL_ID, sync: false }
+      - { key: AMAZON_CREDENTIAL_SECRET, sync: false }
+      - { key: AMAZON_CREDENTIAL_VERSION, value: '3.2' }
+      - { key: AMAZON_PARTNER_TAG, sync: false }
+      - { key: FLIPKART_AFFILIATE_ID, sync: false }
+      - { key: FLIPKART_AFFILIATE_TOKEN, sync: false }
+      - { key: CLOUDINARY_CLOUD_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }

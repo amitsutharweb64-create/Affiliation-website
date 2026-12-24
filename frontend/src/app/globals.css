@@ -1,0 +1,70 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #17332c;
+  --color-muted: #52695f;
+  --color-line: #d3dfda;
+  --color-mist: #eef4f1;
+  --color-leaf: #0b6350;
+  --color-leaf-deep: #084a3c;
+  --color-leaf-soft: #dcece6;
+  --color-marigold: #f8a91f;
+  --color-marigold-soft: #fff0cc;
+  --color-danger: #ad2a1d;
+  --color-danger-soft: #fbe6e3;
+
+  --font-sans: var(--font-anek), 'Fira Sans', system-ui, sans-serif;
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-lift: 0 10px 28px -14px rgb(8 74 60 / 0.35);
+  --container-page: 80rem;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-semibold leading-tight; text-wrap: balance; }
+  h1, h2 { font-stretch: 112%; letter-spacing: -0.015em; }
+  :focus-visible { outline: 3px solid var(--color-marigold); outline-offset: 2px; }
+  button:not(:disabled), [role='button'] { cursor: pointer; }
+  ::selection { background: var(--color-marigold); color: var(--color-ink); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@utility page { @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8; }
+/* Prices use the narrow width of Anek so six digits fit beside a store name */
+@utility figure { font-stretch: 84%; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+@utility field { @apply min-h-11 w-full rounded-md border border-line bg-white px-3 py-2 text-base text-ink transition-colors placeholder:text-muted/80 hover:border-leaf/50 focus:border-leaf disabled:bg-mist disabled:text-muted; }
+@utility no-bar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Markdown from the admin panel */
+.prose { @apply max-w-[68ch]; }
+.prose > * + * { margin-top: 1.1em; }
+.prose h2 { @apply mt-10 text-2xl; }
+.prose h3 { @apply mt-8 text-xl; }
+.prose ul, .prose ol { @apply space-y-2 ps-6; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--color-leaf); }
+.prose a { @apply text-leaf underline decoration-leaf/40 underline-offset-4 hover:decoration-leaf; }
+.prose blockquote { @apply rounded-md bg-mist px-5 py-4; }
+.prose table { @apply block w-full overflow-x-auto text-base; }
+.prose th, .prose td { @apply border-b border-line px-3 py-2 text-start; }
+.prose img { @apply rounded-lg; }
+
+.swiper-wrap .swiper { overflow: visible; }
+.swiper-wrap { overflow-x: clip; }
