@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ChevronDown } from 'lucide-react';
 import { Breadcrumbs } from '@/components/site/Breadcrumbs';
 import { CompareButton } from '@/components/site/CompareButton';
 import { Gallery } from '@/components/site/Gallery';
 import { JsonLd } from '@/components/site/JsonLd';
 import { OfferTable, StickyBuy } from '@/components/site/OfferTable';
 import { ProductShelf } from '@/components/site/Shelves';
+import { Specs } from '@/components/site/Specs';
 import { Variants } from '@/components/site/Variants';
 import { ViewTracker } from '@/components/site/ViewTracker';
 import { Markdown } from '@/components/ui/Markdown';
@@ -49,19 +49,7 @@ export default async function ProductPage({ params }) {
           {product.highlights.length > 0 && <section className="mt-10"><h2 className="text-2xl">Highlights</h2><ul className="mt-3 list-disc space-y-1.5 ps-5 marker:text-leaf">{product.highlights.map((h) => <li key={h}>{h}</li>)}</ul></section>}
         </div>
       </div>
-      {product.specs.length > 0 && (
-        <section className="mt-16">
-          <h2 className="text-3xl">Specifications</h2>
-          <div className="mt-5 border-t border-line">
-            {product.specs.map((g, i) => (
-              <details key={g.group} open={i < 3} className="group/spec border-b border-line">
-                <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between text-xl font-semibold hover:text-leaf [&::-webkit-details-marker]:hidden">{g.group}<ChevronDown className="size-5 transition-transform group-open/spec:rotate-180" aria-hidden /></summary>
-                <dl className="grid gap-x-12 pb-5 md:grid-cols-2">{g.items.map((s) => <div key={s.label} className="grid grid-cols-[minmax(7rem,2fr)_3fr] gap-4 py-2"><dt className="text-muted">{s.label}</dt><dd className="min-w-0 break-words">{s.value}</dd></div>)}</dl>
-              </details>
-            ))}
-          </div>
-        </section>
-      )}
+      {product.specs.length > 0 && <Specs groups={product.specs} facets={product.facets} />}
       {product.description && <section className="mt-16"><h2 className="mb-4 text-3xl">About this product</h2><Markdown>{product.description}</Markdown></section>}
       {product.related.length > 0 && <section className="mt-20"><ProductShelf title={`Other ${product.category.name.toLowerCase()} to consider`} products={product.related} /></section>}
       <StickyBuy product={product} />

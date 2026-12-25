@@ -14,7 +14,7 @@ export const queryOf = (params, fixed = {}) => {
 export const isFiltered = (params) => Object.keys(params).some((k) => k !== 'page');
 export const canonicalPath = (path, params) => (Number(params.page) > 1 && !isFiltered(params) ? `${path}?page=${params.page}` : path);
 
-export function Catalogue({ data, path, params, title, intro, emptyAction }) {
+export function Catalogue({ data, path, params, title, intro, emptyAction, children }) {
   const hrefFor = (page) => {
     const query = queryOf(params, { page: page > 1 ? page : '' });
     return query ? `${path}?${query}` : path;
@@ -27,6 +27,7 @@ export function Catalogue({ data, path, params, title, intro, emptyAction }) {
         <p className="mt-3 max-w-2xl text-lg text-muted">{intro}</p>
         <p className="mt-2 font-semibold" role="status">{plural(data.total, 'product')}</p>
       </div>
+      {children}
       <FilterProvider>
         <div className="grid gap-10 lg:grid-cols-[16rem_1fr]">
           <FilterSidebar data={data} />

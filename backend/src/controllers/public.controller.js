@@ -40,7 +40,7 @@ export async function navigation(_req, res) {
       ]);
       return categories.map((c) => {
         const own = rows.filter((r) => String(r._id.category) === String(c._id));
-        return { ...c, count: own.reduce((n, r) => n + r.count, 0), brands: own.slice(0, 10).map((r) => ({ name: r.b.name, slug: r.b.slug })) };
+        return { ...c, count: own.reduce((n, r) => n + r.count, 0), brands: own.slice(0, 10).map((r) => ({ name: r.b.name, slug: r.b.slug, logo: r.b.logo })) };
       });
     })
   );
