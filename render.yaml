@@ -18,7 +18,7 @@ services:
       - { key: CRON_SECRET, generateValue: true }
       - { key: PROXY_SECRET, sync: false }
       - { key: FRONTEND_URL, sync: false }
-      - { key: SITE_NAME, value: Taraju }
+      - { key: SITE_NAME, value: Trazu 360 }
       - { key: CONTACT_EMAIL, sync: false }
       - { key: MONGODB_URI, sync: false }
       - { key: AMAZON_CREDENTIAL_ID, sync: false }

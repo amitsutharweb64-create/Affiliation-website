@@ -134,7 +134,7 @@ export async function resolve(req, res) {
 export async function integrations(_req, res) {
   const items = await Promise.all(
     Object.values(providers).map(async (p) => ({
-      id: p.id, name: MERCHANTS[p.id].name, configured: p.configured, usage: p.usage(),
+      id: p.id, name: `${MERCHANTS[p.id].name}${p.demo ? ' (demo data)' : ''}`, configured: p.configured, usage: p.usage(),
       listings: await MerchantListing.countDocuments({ merchant: p.id, status: { $in: ['active', 'unavailable'] } }),
       due: await MerchantListing.countDocuments({ merchant: p.id, status: { $in: ['active', 'unavailable'] }, nextSyncAt: { $lte: new Date() } }),
       lastSync: await SyncLog.findOne({ job: 'prices', merchant: p.id }).sort({ startedAt: -1 }).lean()

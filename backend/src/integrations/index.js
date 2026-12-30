@@ -2,10 +2,11 @@ import { env } from '../config/env.js';
 import { createAmazonClient } from './amazon/client.js';
 import { normalizeAmazon } from './amazon/normalizer.js';
 import { createFlipkartClient } from './flipkart/client.js';
+import { createFlipkartMock } from './flipkart/mock.js';
 import { normalizeFlipkart } from './flipkart/normalizer.js';
 
 const amazon = createAmazonClient();
-const flipkart = createFlipkartClient();
+const flipkart = env.flipkart.mock ? createFlipkartClient({ ...env.flipkart, id: 'demo', token: 'demo' }, createFlipkartMock()) : createFlipkartClient();
 
 /**
  * Every store follows the same shape, so jobs never contain store-specific code:
@@ -31,7 +32,8 @@ export const providers = {
   },
   flipkart: {
     id: 'flipkart',
-    configured: Boolean(env.flipkart.id && env.flipkart.token),
+    demo: env.flipkart.mock,
+    configured: env.flipkart.mock || Boolean(env.flipkart.id && env.flipkart.token),
     batchSize: 1,
     usage: flipkart.usage,
     search: async (query, count) => (await flipkart.search(query, count)).map(normalizeFlipkart),
@@ -44,7 +46,7 @@ export const providers = {
       const items = await flipkart.search('mobile', 1);
       const item = items[0] && normalizeFlipkart(items[0]);
       return {
-        message: 'Signed in and searched Flipkart',
+        message: env.flipkart.mock ? 'Demo mode: these products and prices are invented, not from Flipkart' : 'Signed in and searched Flipkart',
         permissions: { search: true, titles: Boolean(item?.title), images: Boolean(item?.images.length), prices: Boolean(item?.price), affiliateLinks: Boolean(item?.url?.includes('affid=')) }
       };
     },

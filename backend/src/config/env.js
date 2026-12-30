@@ -10,7 +10,7 @@ export const env = {
   isProd: process.env.NODE_ENV === 'production',
   port: num('PORT', 5000),
   frontendUrl: str('FRONTEND_URL', 'http://localhost:3000').replace(/\/$/, ''),
-  siteName: str('SITE_NAME', 'Taraju'),
+  siteName: str('SITE_NAME', 'Trazu 360'),
   contactEmail: str('CONTACT_EMAIL'),
   mongoUri: str('MONGODB_URI'),
   jwtSecret: str('JWT_SECRET'),
@@ -33,6 +33,8 @@ export const env = {
   flipkart: {
     id: str('FLIPKART_AFFILIATE_ID'),
     token: str('FLIPKART_AFFILIATE_TOKEN'),
+    // Invented products for testing. Real keys always win, and production never uses it.
+    mock: str('FLIPKART_MOCK') === 'true' && process.env.NODE_ENV !== 'production' && !(str('FLIPKART_AFFILIATE_ID') && str('FLIPKART_AFFILIATE_TOKEN')),
     rps: num('FLIPKART_RPS', 1),
     daily: num('FLIPKART_DAILY_LIMIT', 5000)
   },

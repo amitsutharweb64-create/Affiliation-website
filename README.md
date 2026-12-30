@@ -1,6 +1,6 @@
-# Taraju
+# Trazu 360
 
-A price comparison website for phones and laptops. It shows the Amazon and Flipkart price for the same product side by side and sends buyers to the store through your affiliate links. "Taraju" is a working name: change it with two settings (see "Change the name").
+A price comparison website for phones and laptops. It shows the Amazon and Flipkart price for the same product side by side and sends buyers to the store through your affiliate links.
 
 - `frontend`: the website and admin panel (Next.js, for Vercel)
 - `backend`: the API, price updates and imports (Express and MongoDB, for Render)
@@ -17,6 +17,8 @@ A price comparison website for phones and laptops. It shows the Amazon and Flipk
 Amazon asks for an approved Associates account with 10 qualifying sales in the last 30 days. Until you have that, its API answers with an "access refused" message. The rest of the site still works: you can add products yourself and paste your own Amazon affiliate links in **Admin > Affiliate links**. They show a "Check on Amazon" button without a price, because Amazon only allows prices that come from its API.
 
 **Flipkart.** Sign in at affiliate.flipkart.com and open **API > API Token**. Making a new token turns off the old one.
+
+**No Flipkart key yet?** Set `FLIPKART_MOCK=true` in `backend/.env` and restart the backend. Imports, matching and price updates then use ten invented products. Search for `demo`, `mobile` or `laptop` in **Admin > APIs and imports**. It turns itself off in production and as soon as both real keys are filled in. Delete the demo products before you launch, above all if your local and live sites share a database.
 
 ## Run it on your computer
 
@@ -123,7 +125,7 @@ Store rules change. Read the current [Amazon policies](https://affiliate-program
 
 ## Change the name
 
-Set `NEXT_PUBLIC_SITE_NAME` in the frontend and `SITE_NAME` in the backend before you run `npm run setup`. The mark is in `frontend/src/components/site/Logo.jsx` and `frontend/src/app/icon.svg`. Colours are at the top of `frontend/src/app/globals.css`.
+Set `NEXT_PUBLIC_SITE_NAME` in the frontend and `SITE_NAME` in the backend. To change the name inside saved pages and guides too, run `node src/scripts/renameSite.js "Old name" "New name"` in `backend`. The site was called Taraju before, and internal names such as the database keep that word. The mark is in `frontend/src/components/site/Logo.jsx` and the browser icons are `icon.svg`, `favicon.ico` and `apple-icon.png` in `frontend/src/app`. Colours are at the top of `frontend/src/app/globals.css`.
 
 ## When something goes wrong
 
